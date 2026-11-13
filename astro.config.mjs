@@ -1,5 +1,6 @@
 import { fileURLToPath, URL } from 'node:url'
 
+import { unified } from '@astrojs/markdown-remark'
 import sitemap from '@astrojs/sitemap'
 import icon from 'astro-icon'
 import { defineConfig } from 'astro/config'
@@ -17,13 +18,15 @@ export default defineConfig({
     site: siteConfig.url,
     trailingSlash: 'never',
     build: {
-        format: (siteConfig.isWithExt || false) ? 'file' : 'directory',
+        format: siteConfig.isWithExt || false ? 'file' : 'directory',
         assets: '_rudeus',
     },
     integrations: [icon(), sitemap()],
     markdown: {
-        remarkPlugins: [remarkDirective, remarkAdmonition],
-        rehypePlugins: [rehypeAdmonitionTitle, headingAnchor, links(siteConfig.url)],
+        processor: unified({
+            remarkPlugins: [remarkDirective, remarkAdmonition],
+            rehypePlugins: [rehypeAdmonitionTitle, headingAnchor, links(siteConfig.url)],
+        }),
     },
     vite: {
         plugins: [yaml()],
