@@ -15,29 +15,29 @@
         "prepare": "husky install"
     },
     "dependencies": {
-        "@astrojs/rss": "^4.0.18",
-        "@astrojs/sitemap": "^3.7.2",
-        "@rollup/plugin-yaml": "^4.1.2",
-        "astro": "^6.2.1",
-        "astro-icon": "^1.1.5",
-        "less": "^4.6.4",
+        "@astrojs/rss": "^4.0.19",
+        "@astrojs/sitemap": "^3.7.6",
+        "@rollup/plugin-yaml": "^5.0.1",
+        "astro": "^7.4.13",
+        "astro-icon": "^1.2.0",
+        "less": "^4.9.1",
         "modern-normalize": "^3.0.1",
-        "sharp": "^0.34.5"
+        "sharp": "^0.35.6"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
         "@iconify-json/mdi": "^1.2.3",
-        "astro-eslint-parser": "^1.4.0",
-        "eslint": "^10.3.0",
-        "eslint-config-prettier": "^10.1.8",
-        "eslint-plugin-astro": "^1.7.0",
-        "globals": "^17.6.0",
+        "astro-eslint-parser": "^3.2.0",
+        "eslint": "^10.16.0",
+        "eslint-config-prettier": "^10.1.9",
+        "eslint-plugin-astro": "^3.2.3",
+        "globals": "^17.14.0",
         "husky": "^9.1.7",
-        "lint-staged": "^16.4.0",
-        "prettier": "^3.8.3",
+        "lint-staged": "^17.6.3",
+        "prettier": "^3.10.1",
         "remark-directive": "^4.0.0",
-        "typescript-eslint": "^8.59.1",
-        "unist-util-visit": "^5.1.0"
+        "typescript-eslint": "^8.74.0",
+        "unist-util-visit": "^5.2.0"
     },
     "lint-staged": {
         "**/*.{js,mjs,cjs,ts,astro}": "eslint . --fix",
