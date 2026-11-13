@@ -9,10 +9,14 @@ import { siteConfig, navConfig } from '@/config'
     <div class="r-container">
         <!-- 左半部分 网站目录 -->
         <div class="r-menu">
-            <a href="/" class="r-index">{siteConfig.title}</a>
+            <a href="/" class="r-index">
+                {siteConfig.title}
+            </a>
             <span class="r-not-mob"></span>
-            {navConfig.map(i => (
-                <a class="r-not-mob" href={i.url}>{i.name}</a>
+            {navConfig.map((i) => (
+                <a class="r-not-mob" href={i.url}>
+                    {i.name}
+                </a>
             ))}
         </div>
         <!-- 右半部分 功能按钮 -->
@@ -23,20 +27,19 @@ import { siteConfig, navConfig } from '@/config'
                     <Icon name="mdi:menu" width={24} height={24} />
                 </span>
                 <div class="r-dropdown-panel">
-                    {navConfig.map(i => (
+                    {navConfig.map((i) => (
                         <a href={i.url}>{i.name}</a>
                     ))}
                 </div>
             </span>
         </div>
-        
     </div>
 </header>
 
 <style lang="less">
     @import url('@/styles/variableConst.less');
     header {
-        background-color: rgba(255, 255, 255, .8);
+        background-color: rgba(255, 255, 255, 0.8);
         backdrop-filter: blur(5px);
         padding: var(--header-padding);
         position: sticky;
@@ -70,14 +73,13 @@ import { siteConfig, navConfig } from '@/config'
                 font-weight: 600;
             }
         }
-        
+
         // 右侧功能按钮
         .r-function {
             display: flex;
             flex-direction: row;
             gap: 8px;
             cursor: pointer;
-            
         }
         // 下拉菜单
         .r-dropdown {
@@ -90,10 +92,10 @@ import { siteConfig, navConfig } from '@/config'
                 right: 0;
                 top: calc(100% + 8px);
                 min-width: 140px;
-                background: rgba(255, 255, 255, .8);
+                background: rgba(255, 255, 255, 0.8);
                 border: 1px solid #eee;
                 border-radius: 10px;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
                 padding: 8px;
                 display: flex;
                 flex-direction: column;

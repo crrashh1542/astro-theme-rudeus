@@ -6,7 +6,7 @@ const friends = friendsData as FriendLink
 ---
 
 <div class="r-grid">
-    {friends.map(f => (
+    {friends.map((f) => (
         <a class="r-friend-card" href={f.link} target="_blank" rel="noreferrer">
             <img class="r-avatar" src={f.avatar} alt={f.name} loading="lazy" />
             <div class="r-meta">
@@ -66,7 +66,7 @@ const friends = friendsData as FriendLink
         }
         &:active {
             background-color: @color-card-active;
-            transform: scale(.99);
+            transform: scale(0.99);
         }
     }
 

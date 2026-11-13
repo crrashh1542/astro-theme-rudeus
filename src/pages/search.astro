@@ -18,33 +18,31 @@ const items = posts.map((post) => {
     const description = post.data.description?.trim() ?? genDescription(post.body)
     return { post, stats, description }
 })
-
 ---
 
 <MainLayout title={'搜索 - ' + siteConfig.title} description="搜索博客文章">
     <div class="r-content r-index-content">
         <div class="r-result">
-            搜索 “<span id="search-keyword"></span>”，共得到 <span id="search-count"></span> 条结果。
+            搜索 “<span id="search-keyword"></span>”，共得到 <span id="search-count"></span>{' '}
+            条结果。
         </div>
-        {
-            items.map(({ post, stats, description }) => (
-                <CardArticle
-                    title={post.data.title}
-                    description={description}
-                    pubDate={post.data.pubDate}
-                    url={`/posts/${post.id + (siteConfig.isWithExt ? '.html' : '')}`}
-                    tags={post.data.tags}
-                    readingTime={stats.minutes}
-                    readingChars={stats.estimatedChars}
-                    image={post.data.image}
-                    data-title={post.data.title}
-                    data-tags={(post.data.tags ?? []).join(' ')}
-                    data-desc={description}
-                />
-            ))
-        }
+        {items.map(({ post, stats, description }) => (
+            <CardArticle
+                title={post.data.title}
+                description={description}
+                pubDate={post.data.pubDate}
+                url={`/posts/${post.id + (siteConfig.isWithExt ? '.html' : '')}`}
+                tags={post.data.tags}
+                readingTime={stats.minutes}
+                readingChars={stats.estimatedChars}
+                image={post.data.image}
+                data-title={post.data.title}
+                data-tags={(post.data.tags ?? []).join(' ')}
+                data-desc={description}
+            />
+        ))}
         <div class="r-empty" id="search-empty">
-            <br>
+            <br />
             <NotFound />
         </div>
     </div>
@@ -90,7 +88,6 @@ const items = posts.map((post) => {
                 elEmpty.style.display = 'none'
                 content.classList.add('r-index-content')
             }
-            
         }
     }
 
@@ -127,5 +124,4 @@ const items = posts.map((post) => {
         justify-content: center;
         gap: 24px;
     }
-
 </style>

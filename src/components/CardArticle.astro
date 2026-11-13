@@ -2,7 +2,18 @@
 import { Icon } from 'astro-icon/components'
 import { siteConfig } from '@/config'
 
-const { title, description, pubDate, url, image, category, tags = [], readingTime, readingChars, ...rest } = Astro.props
+const {
+    title,
+    description,
+    pubDate,
+    url,
+    image,
+    category,
+    tags = [],
+    readingTime,
+    readingChars,
+    ...rest
+} = Astro.props
 
 const formatDate = (date: Date) => {
     const value = new Date(date)
@@ -21,7 +32,8 @@ const formatDate = (date: Date) => {
         <div class="r-summary">
             <!-- 标题 -->
             <div class="r-catalog">
-                {title}<Icon name="mdi:navigate-next" width={36} height={36} class="r-icon" />
+                {title}
+                <Icon name="mdi:navigate-next" width={36} height={36} class="r-icon" />
             </div>
             <!-- 描述 -->
             <div class="r-description">{description}</div>
@@ -57,10 +69,12 @@ const formatDate = (date: Date) => {
                         >
                             {category}
                         </span>
-                    ) : '未分类'}
+                    ) : (
+                        '未分类'
+                    )}
                 </span>
             </div>
-            
+
             <div class="r-tag-wrapper">
                 <!-- 分类 移动端 -->
                 <span class="r-not-pc">
@@ -72,18 +86,22 @@ const formatDate = (date: Date) => {
                         >
                             {category}
                         </span>
-                    ) : '未分类'}
+                    ) : (
+                        '未分类'
+                    )}
                 </span>
                 <!-- 标签 -->
                 <span class="r-tags">
-                    { tags && tags.length > 0 && tags.map((i: string) => (
-                        <span
-                            class="r-tag"
-                            onclick={`event.preventDefault();event.stopPropagation();window.location.href='/posts${siteConfig.isWithExt ? '.html' : ''}?tag=${encodeURIComponent(i)}'`}
-                        >
-                            #{i}
-                        </span>
-                    ))}
+                    {tags &&
+                        tags.length > 0 &&
+                        tags.map((i: string) => (
+                            <span
+                                class="r-tag"
+                                onclick={`event.preventDefault();event.stopPropagation();window.location.href='/posts${siteConfig.isWithExt ? '.html' : ''}?tag=${encodeURIComponent(i)}'`}
+                            >
+                                #{i}
+                            </span>
+                        ))}
                 </span>
             </div>
         </div>
@@ -118,7 +136,7 @@ const formatDate = (date: Date) => {
             }
         }
         &:active {
-            transform: scale(.995);
+            transform: scale(0.995);
             transition: all @anim-duration ease;
             background-color: @color-card-active;
         }
@@ -179,7 +197,7 @@ const formatDate = (date: Date) => {
         display: flex;
         flex-direction: row;
         justify-content: space-between;
-        margin-top: .5em;
+        margin-top: 0.5em;
         align-items: center;
         flex-wrap: wrap;
         gap: var(--index-card-footer-spacing);

@@ -21,9 +21,7 @@ const { title, description, sideNavEnabled = false } = Astro.props
 ---
 
 <BaseLayout title={title} description={description}>
-    {siteConfig.background.enabled && (
-        <Background />
-    )}
+    {siteConfig.background.enabled && <Background />}
 
     <Header transition:persist />
     <main class="r-container">
@@ -40,7 +38,7 @@ const { title, description, sideNavEnabled = false } = Astro.props
                 {sideNavEnabled && <CardNav transition:name="main" />}
                 <CardCategory transition:persist />
                 <CardTags transition:persist />
-                <br>
+                <br />
             </div>
 
             <!-- 右侧内容区 -->

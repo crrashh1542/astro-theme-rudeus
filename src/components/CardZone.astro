@@ -16,9 +16,7 @@ const formatDate = (date: Date) => {
     <div class="r-quote">
         <Icon name="mdi:format-quote-open" />
     </div>
-    { title && (
-        <div class="r-title">{title.trim()}</div>
-    )}
+    {title && <div class="r-title">{title.trim()}</div>}
 
     <div class="r-prose">
         <Content />
@@ -62,7 +60,7 @@ const formatDate = (date: Date) => {
         .r-title {
             font-size: calc(var(--index-card-catalog-font) * 0.85);
             font-weight: 600;
-            margin-top: .2em;
+            margin-top: 0.2em;
         }
 
         // 页脚

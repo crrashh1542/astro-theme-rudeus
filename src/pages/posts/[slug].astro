@@ -44,7 +44,11 @@ const formatDate = (date: Date) => {
 }
 ---
 
-<MainLayout title={`${title} - ${siteConfig.title}`} description={description} sideNavEnabled={true}>
+<MainLayout
+    title={`${title} - ${siteConfig.title}`}
+    description={description}
+    sideNavEnabled={true}
+>
     <div class="r-content">
         <!-- 内容页头 -->
         <div class="r-header">
@@ -75,8 +79,15 @@ const formatDate = (date: Date) => {
                         <!-- 分类 PC -->
                         <Icon name="mdi:archive-outline" width={20} height={20} />
                         {category ? (
-                            <a class="r-category" href={`/posts${siteConfig.isWithExt ? '.html' : ''}?category=${encodeURIComponent(category)}`}>{category}</a>
-                        ) : '未分类'}
+                            <a
+                                class="r-category"
+                                href={`/posts${siteConfig.isWithExt ? '.html' : ''}?category=${encodeURIComponent(category)}`}
+                            >
+                                {category}
+                            </a>
+                        ) : (
+                            '未分类'
+                        )}
                     </span>
                 </div>
 
@@ -85,14 +96,26 @@ const formatDate = (date: Date) => {
                     <span class="r-not-pc r-item">
                         <Icon name="mdi:archive-outline" width={20} height={20} />
                         {category ? (
-                            <a class="r-category" href={`/posts${siteConfig.isWithExt ? '.html' : ''}?category=${encodeURIComponent(category)}`}>{category}</a>
-                        ) : '未分类'}
+                            <a
+                                class="r-category"
+                                href={`/posts${siteConfig.isWithExt ? '.html' : ''}?category=${encodeURIComponent(category)}`}
+                            >
+                                {category}
+                            </a>
+                        ) : (
+                            '未分类'
+                        )}
                     </span>
                     <!-- 标签 -->
                     {tags && tags.length > 0 && (
                         <span class="r-tags">
                             {tags.map((i: string) => (
-                                <a class="r-tag" href={`/posts${siteConfig.isWithExt ? '.html' : ''}?tag=${encodeURIComponent(i)}`}>#{i}</a>
+                                <a
+                                    class="r-tag"
+                                    href={`/posts${siteConfig.isWithExt ? '.html' : ''}?tag=${encodeURIComponent(i)}`}
+                                >
+                                    #{i}
+                                </a>
                             ))}
                         </span>
                     )}
@@ -105,47 +128,51 @@ const formatDate = (date: Date) => {
             <Content />
 
             <!-- 协议声明 -->
-            { siteConfig.license.enabled && (
+            {siteConfig.license.enabled && (
                 <div class="r-license">
-                    <div class="r-title"><b>{title}</b></div>
+                    <div class="r-title">
+                        <b>{title}</b>
+                    </div>
                     <p class="r-url">
                         <a href={url}>{url}</a>
                     </p>
                     <p>
                         {(siteConfig.license.prompt ?? '').split('[license]')[0]}
-                        <a class="r-url" href={siteConfig.license.url} target="_blank">{siteConfig.license.name}</a>
+                        <a class="r-url" href={siteConfig.license.url} target="_blank">
+                            {siteConfig.license.name}
+                        </a>
                         {(siteConfig.license.prompt ?? '').split('[license]')[1] || ''}
                     </p>
                 </div>
             )}
         </div>
-
-        
     </div>
 
     <div class="r-nav">
-        {
-            prev && (
-                <a class="r-nav-item prev" href={`/posts/${prev.id + (siteConfig.isWithExt ? '.html' : '')}`}>
-                    <Icon name="mdi:arrow-left" width={28} height={28} class="r-icon" />
-                    <div>
-                        <div class="label r-not-mob">上一篇</div>
-                        <div class="text">{prev.data.title}</div>
-                    </div>
-                </a>
-            )
-        }
-        {
-            next && (
-                <a class="r-nav-item next" href={`/posts/${next.id + (siteConfig.isWithExt ? '.html' : '')}`}>
-                    <div>
-                        <div class="label r-not-mob">下一篇</div>
-                        <div class="text">{next.data.title}</div>
-                    </div>
-                    <Icon name="mdi:arrow-right" width={28} height={28} class="r-icon" />
-                </a>
-            )
-        }
+        {prev && (
+            <a
+                class="r-nav-item prev"
+                href={`/posts/${prev.id + (siteConfig.isWithExt ? '.html' : '')}`}
+            >
+                <Icon name="mdi:arrow-left" width={28} height={28} class="r-icon" />
+                <div>
+                    <div class="label r-not-mob">上一篇</div>
+                    <div class="text">{prev.data.title}</div>
+                </div>
+            </a>
+        )}
+        {next && (
+            <a
+                class="r-nav-item next"
+                href={`/posts/${next.id + (siteConfig.isWithExt ? '.html' : '')}`}
+            >
+                <div>
+                    <div class="label r-not-mob">下一篇</div>
+                    <div class="text">{next.data.title}</div>
+                </div>
+                <Icon name="mdi:arrow-right" width={28} height={28} class="r-icon" />
+            </a>
+        )}
     </div>
 
     <Comment />
@@ -166,7 +193,7 @@ const formatDate = (date: Date) => {
 
         .r-tags {
             display: flex;
-            gap: 6px
+            gap: 6px;
         }
 
         .r-tag {
@@ -181,7 +208,7 @@ const formatDate = (date: Date) => {
 
             &:active {
                 background-color: @color-card-active;
-                transform: scale(.9);
+                transform: scale(0.9);
             }
         }
     }
@@ -230,7 +257,7 @@ const formatDate = (date: Date) => {
         background-color: lighten(@color-bg, 2.5%);
         font-size: calc(var(--content-font) - 1px);
         .r-title {
-            font-size: var(--content-font)
+            font-size: var(--content-font);
         }
         .r-url {
             margin-bottom: 12px;
@@ -239,7 +266,6 @@ const formatDate = (date: Date) => {
             margin: 0;
             line-height: 1.6;
         }
-        
     }
 
     // 适应移动端，将分类搬到标签处一起，开单独的一行

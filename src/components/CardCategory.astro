@@ -14,19 +14,21 @@ articles.forEach((article) => {
 })
 const categories = Array.from(categoryMap.entries()).map(([name, count]) => ({ name, count }))
 ---
-        <div class="r-card">
-            <div class="r-title">分类</div>
-            <div class="r-list">
-                {
-                    categories.map(({ name, count }) => (
-                        <a class="r-item" href={`/posts${siteConfig.isWithExt ? '.html' : ''}?category=${encodeURIComponent(name)}`}>
-                            <span class="r-name">{name}</span>
-                            <span class="r-count">{count}</span>
-                        </a>
-                    ))
-                }
-            </div>
-        </div>
+
+<div class="r-card">
+    <div class="r-title">分类</div>
+    <div class="r-list">
+        {categories.map(({ name, count }) => (
+            <a
+                class="r-item"
+                href={`/posts${siteConfig.isWithExt ? '.html' : ''}?category=${encodeURIComponent(name)}`}
+            >
+                <span class="r-name">{name}</span>
+                <span class="r-count">{count}</span>
+            </a>
+        ))}
+    </div>
+</div>
 
 <style lang="less">
     @import url('@/styles/variableConst.less');
@@ -48,7 +50,6 @@ const categories = Array.from(categoryMap.entries()).map(([name, count]) => ({ n
         }
 
         .r-list {
-
             .r-item {
                 display: flex;
                 justify-content: space-between;
@@ -77,7 +78,7 @@ const categories = Array.from(categoryMap.entries()).map(([name, count]) => ({ n
                 }
                 &:active {
                     background-color: @color-card-active;
-                    transform: scale(.95);
+                    transform: scale(0.95);
                 }
             }
         }

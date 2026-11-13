@@ -19,23 +19,26 @@ const tags = Array.from(tagMap.entries()).sort((a, b) => {
     return a[0].localeCompare(b[0], 'zh-Hans-CN')
 })
 ---
-{
-    tags.length > 0 ? (
-        <div class="r-card">
-            <div class="r-title">标签</div>
-            <div class="r-list">
-                {tags.map(([tag, count]) => (
-                    <a class="r-tag" href={`/posts${siteConfig.isWithExt ? '.html' : ''}?tag=${encodeURIComponent(tag)}`} title={`${tag}（${count}）`}>
-                        <span class="r-name">{tag}</span>
-                        <span class="r-count">{count}</span>
-                    </a>
-                ))}
-            </div>
+
+{tags.length > 0 ? (
+    <div class="r-card">
+        <div class="r-title">标签</div>
+        <div class="r-list">
+            {tags.map(([tag, count]) => (
+                <a
+                    class="r-tag"
+                    href={`/posts${siteConfig.isWithExt ? '.html' : ''}?tag=${encodeURIComponent(tag)}`}
+                    title={`${tag}（${count}）`}
+                >
+                    <span class="r-name">{tag}</span>
+                    <span class="r-count">{count}</span>
+                </a>
+            ))}
         </div>
-    ) : (
-        <div class="r-card empty">暂无标签</div>
-    )
-}
+    </div>
+) : (
+    <div class="r-card empty">暂无标签</div>
+)}
 
 <style lang="less">
     @import url('@/styles/variableConst.less');
@@ -78,7 +81,7 @@ const tags = Array.from(tagMap.entries()).sort((a, b) => {
 
                 &:active {
                     background-color: @color-card-active;
-                    transform: scale(.9);
+                    transform: scale(0.9);
                 }
             }
 

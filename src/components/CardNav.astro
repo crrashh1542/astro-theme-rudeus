@@ -107,7 +107,10 @@ const title = '本页内容'
             link.textContent = text
             link.className = 'r-item'
             link.style.setProperty('--toc-depth', String(navDepth))
-            link.style.setProperty('--toc-item-height', `${Math.ceil(2 * heading.getBoundingClientRect().height) || 60}px`)
+            link.style.setProperty(
+                '--toc-item-height',
+                `${Math.ceil(2 * heading.getBoundingClientRect().height) || 60}px`
+            )
             list.appendChild(link)
             items.push({ id: heading.id, level, depth: navDepth, parentId, element: link, heading })
         })
@@ -237,7 +240,7 @@ const title = '本页内容'
 </style>
 
 <style lang="less" is:global>
-@import url('@/styles/variableConst.less');
+    @import url('@/styles/variableConst.less');
     .r-page-nav .r-item {
         display: block;
         position: relative;

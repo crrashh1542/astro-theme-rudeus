@@ -36,36 +36,41 @@ const formatDate = (date: Date | string) => {
         <div class="r-header">
             <div class="r-header-wrapper">
                 <div class="r-title">归档</div>
-                <div class="r-subtitle">共 <span id="post-count">{posts.length}</span> 篇文章</div>
+                <div class="r-subtitle">
+                    共 <span id="post-count">{posts.length}</span> 篇文章
+                </div>
             </div>
         </div>
 
         <div class="r-timeline">
-            {
-                years.map(year => (
-                    <div class="r-year" id={`y-${year}`}>
-                        <h2 class="r-catalog">{year}</h2>
-                        <div class="r-list">
-                            {groups[year].map(post => (
-                                <div class="r-item" data-tags={post.data.tags.join(',')} data-category={post.data.category || ''}>
-                                    <div class="r-date">
-                                        {formatDate(post.data.pubDate)}
-                                    </div>
-                                    <a class="r-article" href={`/posts/${post.id + (siteConfig.isWithExt ? '.html' : '')}`}>
-                                        <span>{post.data.title}</span>
-                                        <span class="r-grow r-not-mob"></span>
-                                        <span class="r-tags r-not-mob">
-                                            {post.data.tags.map(tag => (
-                                                <span>#{tag}</span>
-                                            ))}
-                                        </span>
-                                    </a>
-                                </div>
-                            ))}
-                        </div>
+            {years.map((year) => (
+                <div class="r-year" id={`y-${year}`}>
+                    <h2 class="r-catalog">{year}</h2>
+                    <div class="r-list">
+                        {groups[year].map((post) => (
+                            <div
+                                class="r-item"
+                                data-tags={post.data.tags.join(',')}
+                                data-category={post.data.category || ''}
+                            >
+                                <div class="r-date">{formatDate(post.data.pubDate)}</div>
+                                <a
+                                    class="r-article"
+                                    href={`/posts/${post.id + (siteConfig.isWithExt ? '.html' : '')}`}
+                                >
+                                    <span>{post.data.title}</span>
+                                    <span class="r-grow r-not-mob"></span>
+                                    <span class="r-tags r-not-mob">
+                                        {post.data.tags.map((tag) => (
+                                            <span>#{tag}</span>
+                                        ))}
+                                    </span>
+                                </a>
+                            </div>
+                        ))}
                     </div>
-                ))
-            }
+                </div>
+            ))}
         </div>
         <div class="r-empty r-hidden" id="post-empty">
             当前筛选条件下暂无文章
@@ -110,7 +115,7 @@ const formatDate = (date: Date | string) => {
                 }
                 &:active {
                     background-color: @color-card-active;
-                    transform: scale(.99);
+                    transform: scale(0.99);
                 }
             }
 
@@ -177,7 +182,7 @@ const formatDate = (date: Date | string) => {
 
         .r-tags {
             display: flex;
-            gap: .75em;
+            gap: 0.75em;
 
             span {
                 font-size: var(--content-tag-font);
