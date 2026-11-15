@@ -28,8 +28,10 @@
     "devDependencies": {
         "@astrojs/compiler-rs": "^0.5.3",
         "@eslint/js": "^10.0.1",
+        "@expressive-code/plugin-line-numbers": "0.44.4",
         "@iconify-json/mdi": "^1.2.3",
         "astro-eslint-parser": "^3.2.0",
+        "astro-expressive-code": "0.44.4",
         "eslint": "^10.16.0",
         "eslint-config-prettier": "^10.1.9",
         "eslint-plugin-astro": "^3.2.3",

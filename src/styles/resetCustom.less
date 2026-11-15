@@ -143,46 +143,7 @@ main.r-container {
         }
     }
 
-    // 代码块复制按钮
-    .r-code-scroll {
-        overflow-x: auto;
-        margin: -16px -24px;
-        padding: 16px 24px;
-    }
-    .r-copy-btn {
-        position: absolute;
-        top: 8px;
-        right: 8px;
-        z-index: 10;
-        display: inline-flex;
-        align-items: center;
-        padding: 10px;
-        border-radius: 6px;
-        background-color: rgba(72, 72, 72, 0.7);
-        color: #eee;
-        border: 0;
-        font-size: 12px;
-        cursor: pointer;
-        transition: all (@anim-duration + 0.1s) ease;
-
-        // 复制状态图标由 CSS 切换
-        .r-icon-check {
-            display: none;
-        }
-        &[data-state='copied'] {
-            .r-icon-copy {
-                display: none;
-            }
-            .r-icon-check {
-                display: inline-block;
-            }
-        }
-    }
-    .r-copy-btn:hover,
-    .r-copy-btn[data-state='copied'] {
-        background-color: darken(@color-theme, 15%);
-        color: #fff;
-    }
+    // 代码块外观由 Expressive Code 接管（见 ec.config.mjs）
 
     .r-admonition {
         // 提示框

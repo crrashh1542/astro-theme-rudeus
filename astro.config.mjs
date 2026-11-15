@@ -2,6 +2,7 @@ import { fileURLToPath, URL } from 'node:url'
 
 import { unified } from '@astrojs/markdown-remark'
 import sitemap from '@astrojs/sitemap'
+import astroExpressiveCode from 'astro-expressive-code'
 import icon from 'astro-icon'
 import { defineConfig } from 'astro/config'
 import yaml from '@rollup/plugin-yaml'
@@ -10,7 +11,6 @@ import remarkDirective from 'remark-directive'
 import { siteConfig } from './src/config'
 
 import { remarkAdmonition, rehypeAdmonitionTitle } from './src/plugins/admonitions'
-import { copyButton } from './src/plugins/copyButton'
 import { headingAnchor } from './src/plugins/headingAnchor'
 import links from './src/plugins/links'
 
@@ -22,15 +22,12 @@ export default defineConfig({
         format: siteConfig.isWithExt || false ? 'file' : 'directory',
         assets: '_rudeus',
     },
-    integrations: [icon(), sitemap()],
+    integrations: [icon(), sitemap(), astroExpressiveCode()],
     markdown: {
         processor: unified({
             remarkPlugins: [remarkDirective, remarkAdmonition],
             rehypePlugins: [rehypeAdmonitionTitle, headingAnchor, links(siteConfig.url)],
         }),
-        shikiConfig: {
-            transformers: [copyButton()],
-        },
     },
     vite: {
         plugins: [yaml()],
