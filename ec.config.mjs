@@ -11,7 +11,7 @@ export default defineEcConfig({
         codePaddingInline: '24px',
         codeFontSize: '14px',
         codeLineHeight: '1.5',
-        codeFontFamily: "'JetBrainsMono NF', 'JetBrains Mono', 'Consolas'",
+        codeFontFamily: "'JetBrainsMono NF', var(--font-mono), 'Consolas'",
         frames: {
             shadowColor: 'transparent',
             inlineButtonBackground: 'rgba(72, 72, 72, 0.7)',
