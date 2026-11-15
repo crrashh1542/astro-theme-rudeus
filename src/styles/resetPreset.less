@@ -263,6 +263,19 @@ pre {
     code {
         display: inline-block;
         max-width: 0;
+        counter-reset: r-code-line;
+    }
+    // 用伪元素绘制行号
+    // --r-code-line-digits 由 src/plugins/copyButton.ts 写入，保证不同行数的代码块对齐
+    .line::before {
+        counter-increment: r-code-line;
+        content: counter(r-code-line);
+        display: inline-block;
+        width: calc(var(--r-code-line-digits, 2) * 1ch);
+        margin-right: 16px;
+        text-align: right;
+        color: rgba(255, 255, 255, 0.35);
+        user-select: none;
     }
     ::selection {
         background-color: rgba(255, 255, 255, 0.25);

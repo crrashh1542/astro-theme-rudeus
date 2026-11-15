@@ -54,11 +54,30 @@ const checkIcon = {
     ],
 }
 
+const hasLineClass = (node: any): boolean => {
+    // Shiki hast 里 class 可能是 class 字符串，也可能是 className 数组
+    const value = node?.properties?.class ?? node?.properties?.className
+    if (typeof value === 'string') return value.split(/\s+/).includes('line')
+    if (Array.isArray(value)) return value.includes('line')
+    return false
+}
+
+// 行号由 CSS 计数器绘制
+const countLines = (code: any): number => {
+    const lines = (code?.children ?? []).filter(
+        (child: any) => child?.type === 'element' && hasLineClass(child)
+    )
+    return Math.max(lines.length, 1)
+}
+
 export const copyButton = (): ShikiTransformer => ({
     name: 'r-copy-button',
     pre(node) {
         const children = (node.children ?? []) as any[]
         if (children.length === 0) return
+
+        const code = children.find((child) => child?.type === 'element' && child.tagName === 'code')
+        const lineDigits = code ? String(countLines(code)).length : 1
 
         node.children = [
             {
@@ -75,7 +94,10 @@ export const copyButton = (): ShikiTransformer => ({
             {
                 type: 'element',
                 tagName: 'div',
-                properties: { className: ['r-code-scroll'] },
+                properties: {
+                    className: ['r-code-scroll'],
+                    style: '--r-code-line-digits: ' + lineDigits,
+                },
                 children,
             },
         ] as any
