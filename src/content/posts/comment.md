@@ -20,8 +20,8 @@ _（注：由于 Astro 的 ClientRouter 路由加载方式特殊，暂不建议�
 @@ -28,4 +28,6 @@
      <title>{title}</title>
 -    <!-- 评论系统 -->
-+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/artalk/2.9.1/Artalk.css">
-+    <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/artalk/2.9.1/Artalk.js"></script>
++    <link rel="stylesheet" href="https://registry.npmmirror.com/artalk/2.10.1/files/dist/Artalk.css">
++    <script is:inline src="https://registry.npmmirror.com/artalk/2.10.1/files/dist/Artalk.js"></script>
 
 ```
 
