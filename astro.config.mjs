@@ -10,6 +10,7 @@ import remarkDirective from 'remark-directive'
 import { siteConfig } from './src/config'
 
 import { remarkAdmonition, rehypeAdmonitionTitle } from './src/plugins/admonitions'
+import { copyButton } from './src/plugins/copyButton'
 import { headingAnchor } from './src/plugins/headingAnchor'
 import links from './src/plugins/links'
 
@@ -27,6 +28,9 @@ export default defineConfig({
             remarkPlugins: [remarkDirective, remarkAdmonition],
             rehypePlugins: [rehypeAdmonitionTitle, headingAnchor, links(siteConfig.url)],
         }),
+        shikiConfig: {
+            transformers: [copyButton()],
+        },
     },
     vite: {
         plugins: [yaml()],

@@ -164,6 +164,19 @@ main.r-container {
         font-size: 12px;
         cursor: pointer;
         transition: all (@anim-duration + 0.1s) ease;
+
+        // 复制状态图标由 CSS 切换
+        .r-icon-check {
+            display: none;
+        }
+        &[data-state='copied'] {
+            .r-icon-copy {
+                display: none;
+            }
+            .r-icon-check {
+                display: inline-block;
+            }
+        }
     }
     .r-copy-btn:hover,
     .r-copy-btn[data-state='copied'] {
