@@ -12,6 +12,7 @@ import { siteConfig } from './src/config'
 
 import { remarkAdmonition, rehypeAdmonitionTitle } from './src/plugins/admonitions'
 import { headingAnchor } from './src/plugins/headingAnchor'
+import { imageLightbox } from './src/plugins/images'
 import links from './src/plugins/links'
 
 // Unicode 范围取自 Fontsource 的 latin / latin-ext 子集
@@ -87,7 +88,12 @@ export default defineConfig({
     markdown: {
         processor: unified({
             remarkPlugins: [remarkDirective, remarkAdmonition],
-            rehypePlugins: [rehypeAdmonitionTitle, headingAnchor, links(siteConfig.url)],
+            rehypePlugins: [
+                rehypeAdmonitionTitle,
+                headingAnchor,
+                links(siteConfig.url),
+                imageLightbox,
+            ],
         }),
     },
     vite: {

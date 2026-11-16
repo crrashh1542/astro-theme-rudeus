@@ -22,7 +22,8 @@
         "astro": "^7.4.13",
         "astro-icon": "^1.2.0",
         "less": "^4.9.1",
-        "modern-normalize": "^3.0.1"
+        "modern-normalize": "^3.0.1",
+        "photoswipe": "^5.4.4"
     },
     "devDependencies": {
         "@astrojs/compiler-rs": "^0.5.3",

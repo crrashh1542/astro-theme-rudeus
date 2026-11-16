@@ -226,6 +226,24 @@ table {
         max-width: var(--content-img-max-width);
         max-height: var(--content-img-max-height);
     }
+    // 图片灯箱
+    // 重置正文 a 的样式，否则会作用到图片上
+    a.r-lightbox-link {
+        display: block;
+        position: static;
+        z-index: auto;
+        padding: 0;
+        border: 0;
+        color: inherit;
+
+        &::before {
+            content: none;
+        }
+
+        img {
+            cursor: zoom-in;
+        }
+    }
 }
 // 注：如果是说说卡片的 r-prose，遵从变量
 .r-card .r-prose {
