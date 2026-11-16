@@ -22,18 +22,15 @@
         "astro": "^7.4.13",
         "astro-icon": "^1.2.0",
         "less": "^4.9.1",
-        "modern-normalize": "^3.0.1",
-        "sharp": "^0.35.6"
+        "modern-normalize": "^3.0.1"
     },
     "devDependencies": {
         "@astrojs/compiler-rs": "^0.5.3",
         "@eslint/js": "^10.0.1",
         "@expressive-code/plugin-line-numbers": "0.44.4",
         "@iconify-json/mdi": "^1.2.3",
-        "astro-eslint-parser": "^3.2.0",
         "astro-expressive-code": "0.44.4",
         "eslint": "^10.16.0",
-        "eslint-config-prettier": "^10.1.9",
         "eslint-plugin-astro": "^3.2.3",
         "globals": "^17.14.0",
         "husky": "^9.1.7",

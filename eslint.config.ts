@@ -1,5 +1,4 @@
 import js from '@eslint/js'
-import eslintConfigPrettier from 'eslint-config-prettier'
 import astro from 'eslint-plugin-astro'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
@@ -25,8 +24,6 @@ export default [
     {
         rules: {
             '@typescript-eslint/no-explicit-any': 'off',
-            '@typescript-eslint/no-wrapper-object-types': 'off',
         },
     },
-    eslintConfigPrettier,
 ]

@@ -49,14 +49,14 @@ const items = posts.map((post) => {
 </MainLayout>
 
 <script>
-    const normalize = (value: String) => value.toLowerCase().trim()
+    const normalize = (value: string) => value.toLowerCase().trim()
     const content = document.querySelector('.r-content') as HTMLElement | null
     const elEmpty = document.getElementById('search-empty') as HTMLElement | null
     const elKeyword = document.getElementById('search-keyword') as HTMLElement | null
     const elCount = document.getElementById('search-count') as HTMLElement | null
     const items = Array.from(document.querySelectorAll('a.r-card'))
 
-    const applyFilter = (query: String) => {
+    const applyFilter = (query: string) => {
         const rawQuery = String(query || '').trim()
         const keyword = normalize(rawQuery)
         let visibleCount = 0
