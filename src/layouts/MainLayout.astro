@@ -87,6 +87,7 @@ const { title, description, sideNavEnabled = false } = Astro.props
 
     .r-sidebar {
         width: var(--layout-sidebar-width);
+        flex-shrink: 0;
         display: flex;
         flex-direction: column;
         gap: @layout-content-spacing;
@@ -110,8 +111,9 @@ const { title, description, sideNavEnabled = false } = Astro.props
         margin: var(--layout-main-margin);
 
         .r-content-wrapper {
-            // display: flex;
             flex: 1;
+            // 允许内容在窄屏下收缩，内部自行滚动
+            min-width: 0;
         }
     }
 </style>

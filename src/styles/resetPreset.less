@@ -219,6 +219,11 @@ table {
 .r-prose {
     line-height: @layout-line-height;
     font-size: var(--content-font);
+    // 长 URL 等不可换行内容在窄屏下不至于把页面撑宽
+    overflow-wrap: break-word;
+    a {
+        overflow-wrap: anywhere;
+    }
     img {
         display: block;
         border-radius: @layout-border-radius;
