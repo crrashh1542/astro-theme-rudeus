@@ -38,7 +38,6 @@
         "jiti": "^2.7.0",
         "lint-staged": "^17.6.3",
         "oxfmt": "^0.81.0",
-        "remark-directive": "^4.0.0",
         "typescript-eslint": "^8.74.0",
         "unist-util-visit": "^5.2.0"
     },

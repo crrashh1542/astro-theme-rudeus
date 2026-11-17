@@ -6,11 +6,10 @@ import astroExpressiveCode from 'astro-expressive-code'
 import icon from 'astro-icon'
 import { defineConfig, fontProviders } from 'astro/config'
 import yaml from '@rollup/plugin-yaml'
-import remarkDirective from 'remark-directive'
 
 import { siteConfig } from './src/config'
 
-import { remarkAdmonition, rehypeAdmonitionTitle } from './src/plugins/admonitions'
+import { remarkAlert } from './src/plugins/alert'
 import { headingAnchor } from './src/plugins/headingAnchor'
 import { imageLightbox } from './src/plugins/images'
 import links from './src/plugins/links'
@@ -87,13 +86,8 @@ export default defineConfig({
     ],
     markdown: {
         processor: unified({
-            remarkPlugins: [remarkDirective, remarkAdmonition],
-            rehypePlugins: [
-                rehypeAdmonitionTitle,
-                headingAnchor,
-                links(siteConfig.url),
-                imageLightbox,
-            ],
+            remarkPlugins: [remarkAlert],
+            rehypePlugins: [headingAnchor, links(siteConfig.url), imageLightbox],
         }),
     },
     vite: {
