@@ -5,19 +5,15 @@
 
 // 自定义类，需以r-开头，防止冲突
 .r-container {
-    // 需要左右间距的容器
+    // 需要左右间距的容器：宽度随视口变化，超过最大宽度后自动居中
+    width: calc(100% - 2 * var(--layout-container-margin));
     max-width: @layout-container-max-width;
-    margin: 0 var(--layout-container-margin);
+    margin-inline: auto;
 }
 main.r-container {
+    width: calc(100% - 2 * var(--layout-content-margin));
     max-width: @layout-container-max-width;
-    margin: 0 var(--layout-content-margin);
-}
-@media screen and (min-width: calc(@layout-container-max-width + 30vw)) {
-    // 屏幕宽度超出最大宽度就居中
-    .r-container {
-        margin: 0 auto;
-    }
+    margin-inline: auto;
 }
 .r-grow {
     flex-grow: 1;

@@ -86,14 +86,15 @@ const { title, description, sideNavEnabled = false } = Astro.props
     }
 
     .r-sidebar {
-        width: var(--layout-sidebar-width);
+        width: var(--side-width);
         flex-shrink: 0;
         display: flex;
         flex-direction: column;
         gap: @layout-content-spacing;
         position: sticky;
         top: (72px + @layout-content-spacing);
-        max-height: var(--layout-sidebar-max-height);
+        max-width: var(--side-maxwidth);
+        max-height: var(--side-maxheight);
         overflow-y: hidden;
         scrollbar-width: none;
         &::-webkit-scrollbar {
