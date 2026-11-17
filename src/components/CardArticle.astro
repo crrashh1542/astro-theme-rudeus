@@ -240,7 +240,7 @@ const formatDate = (date: Date) => {
     }
 
     // 适应移动端，将分类搬到标签处一起，开单独的一行
-    @media screen and (max-width: @layout-mobile-breakpoint) {
+    @media screen and (max-width: (@layout-mobile-breakpoint - 1px)) {
         .r-description {
             width: 100% !important;
         }
@@ -251,6 +251,13 @@ const formatDate = (date: Date) => {
                 width: 100%;
                 align-items: center;
             }
+        }
+    }
+
+    // 中等宽度
+    @media screen and (min-width: @layout-mobile-breakpoint) and (max-width: calc(@layout-mobile-breakpoint + @layout-mobile-buffer)) {
+        .r-description {
+            width: 100% !important;
         }
     }
 </style>

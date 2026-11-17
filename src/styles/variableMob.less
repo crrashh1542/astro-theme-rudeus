@@ -1,8 +1,24 @@
 @import url('./variableConst.less');
 
-@media screen and (max-width: @layout-mobile-breakpoint) {
+// 留出 840px 给 PC 布局，避免断点处移动端与 PC 规则同时生效
+@media screen and (max-width: (@layout-mobile-breakpoint - 1px)) {
     .r-not-mob {
         display: none !important;
+    }
+    // 移动端没有 hover，标题锚点只会占用左侧空间
+    .r-prose .r-heading-anchor {
+        display: none;
+    }
+    // 窄屏下压缩代码块内边距与行号占位，给代码留出更多宽度
+    .r-prose {
+        .expressive-code {
+            --ec-codePadInl: 16px;
+            --ec-codePadBlk: 12px;
+            --ec-codeFontSize: 13px;
+        }
+        .expressive-code .gutter .ln {
+            padding-inline: 1ch;
+        }
     }
     :root {
         // 布局
