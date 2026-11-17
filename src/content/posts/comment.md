@@ -29,31 +29,38 @@ _（注：由于 Astro 的 ClientRouter 路由加载方式特殊，暂不建议�
 
 ```html
 <script is:inline>
-    const initComment = () => {
-        // 评论系统初始化
-    }
-    initComment()
+    ;(() => {
+        const initComment = () => {
+            // 评论系统初始化
+        }
 
-    // 注：Astro 视图切换后需重新初始化
-    document.addEventListener('astro:page-load', initComment)
-    document.addEventListener('astro:after-swap', initComment)
+        // astro:page-load 在首次加载和每次视图切换后都会触发
+        // 视图切换会重新执行本脚本，因此用 IIFE 避免重复声明并去重
+        if (window.__rCommentBound) return
+        window.__rCommentBound = true
+        document.addEventListener('astro:page-load', () => {
+            const el = document.querySelector('.r-comment')
+            if (!el || el.dataset.commentInited === '1') return
+            el.dataset.commentInited = '1'
+            initComment()
+        })
+    })()
 </script>
 ```
 
-在 `// 评论系统初始化` 注释的函数内，就可以写 Artalk 评论系统初始化函数了。
+在 `// 评论系统初始化` 注释的函数内，就可以写 Artalk 评论系统初始化函数了（其余代码保持原样）。
 
 ```diff
 @@ -102,4 +102,6 @@
-const initComment = () => {
--    // 评论系统初始化
-+    if (!document.querySelector('.r-comment')) return
-+    Artalk.init({
-+        el: '.r-comment',
-+        server: 'https://artalk-server.example.com',
-+        site: '博客名称',
-+    })
-}
-// ...
+         const initComment = () => {
+-            // 评论系统初始化
++            Artalk.init({
++                el: '.r-comment',
++                server: 'https://artalk-server.example.com',
++                site: '博客名称',
++            })
+         }
+ // ...
 ```
 
 如果设置正确，那么你应该可以看到评论区已经初始化完成：
@@ -69,7 +76,7 @@ const initComment = () => {
 
 然后打开 `src/components/Comment.astro`，你应该会看到存在以下的 script 标签。
 
-由于 Waline 的 JS 是通过 ES Module 方式引入的，我们需要先给标签加上 `type="module"` 属性，然后才能引入文件，再在 `// 评论系统初始化` 注释的函数内写 Waline 评论系统初始化函数。
+由于 Waline 的 JS 是通过 ES Module 方式引入的，我们需要先给标签加上 `type="module"` 属性，然后才能引入文件，再在 `// 评论系统初始化` 注释的函数内写 Waline 评论系统初始化函数（其余代码保持原样）。
 
 ```diff
 @@ -102,4 +102,6 @@
@@ -77,19 +84,13 @@ const initComment = () => {
 +<script is:inline type="module">
 +    import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js'
 +
-    const initComment = () => {
--        // 评论系统初始化
-+        init({
-+            el: '.r-comment',
-+            serverURL: 'https://waline-server.example.com',
-+        })
-    }
-    initComment()
-
-    // 注：Astro 视图切换后需重新初始化
-    document.addEventListener('astro:page-load', initComment)
-    document.addEventListener('astro:after-swap', initComment)
-</script>
+         const initComment = () => {
+-            // 评论系统初始化
++            init({
++                el: '.r-comment',
++                serverURL: 'https://waline-server.example.com',
++            })
+         }
 ```
 
 如果设置正确，那么你应该可以看到评论区已经初始化完成：
