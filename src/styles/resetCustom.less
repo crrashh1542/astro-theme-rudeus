@@ -147,8 +147,17 @@ main.r-container {
         padding: 0px 16px;
         border-left: 4px solid @color-note;
         .r-alert-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
             font-weight: 600;
             color: @color-note;
+            .r-alert-icon {
+                width: 18px;
+                height: 18px;
+                flex-shrink: 0;
+                fill: currentColor;
+            }
         }
         p {
             line-height: 1.6;
