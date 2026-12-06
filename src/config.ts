@@ -52,7 +52,7 @@ export const profileConfig: ProfileConfig = {
 
 // 页脚信息配置
 export const footerConfig: FooterConfig = {
-    copyright: '© 2025-2026 crrashh1542.', // 版权
+    copyright: '© 2026-2027 crrashh1542.', // 版权
     message: `<a href="https://beian.miit.gov.cn" target="_blank">蜀ICP备2022029657号-2</a> |
               <a href="https://icp.gov.moe/?keyword=20220551">萌ICP备20220551号</a>`, // 额外需要展示的消息，可以是 HTML
 }
